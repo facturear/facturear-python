@@ -31,7 +31,7 @@ from ._types import (
     Webhook,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 _MAX_WAIT = 60.0
 
 
@@ -97,6 +97,7 @@ class Facturear:
         accept: str = "application/json",
     ) -> Response:
         """Un pedido a la API, con reintentos. Sirve para operaciones que el SDK todavía no cubre."""
+        method = method.upper()
         url = self._base_url + path
         params = {name: _query_value(value) for name, value in (query or {}).items() if value is not None}
         if params:

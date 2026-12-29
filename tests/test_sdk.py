@@ -242,6 +242,7 @@ def test_que_se_reintenta_y_que_no():
 
     # Un mail sin clave de idempotencia se podría mandar dos veces
     assert attempts(lambda stub: stub.invoices.email("inv_1", "ana@example.com"), 502, {}, b"<html>") == ("http_502", 1)
+    assert attempts(lambda stub: stub.request("post", "/api/x"), 502, {}, b"<html>") == ("http_502", 1)
     assert attempts(lambda stub: stub.invoices.create({"impTotal": 1}), 502, {}, b"<html>") == ("http_502", 2)
     assert attempts(lambda stub: stub.invoices.list(), 429, {}, b"{}") == ("http_429", 1)
     busy = b'{"code":"IDEMPOTENCY_KEY_IN_PROGRESS"}'

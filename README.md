@@ -14,7 +14,7 @@ SDK de [facture.ar](https://www.facture.ar) para Python. Emite facturas electró
 Necesita Python 3.10 o más nuevo.
 
 ```bash
-pip install "git+https://github.com/facturear/facturear-python@v0.1.0"
+pip install "git+https://github.com/facturear/facturear-python@v0.1.1"
 ```
 
 Creá una API key en [facture.ar/app/api-keys](https://www.facture.ar/app/api-keys) y guardala en `FACTUREAR_API_KEY`. La clave define el entorno: con `test_sk_` las facturas son de prueba, sin valor fiscal; con `prod_sk_` son comprobantes reales. Emitir en producción por API necesita un [plan pago](https://www.facture.ar/precios).
