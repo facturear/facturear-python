@@ -11,7 +11,7 @@ SDK de [facture.ar](https://www.facture.ar) para Python. Emite facturas electró
 
 ## Instalación
 
-Necesita Python 3.10 o más nuevo.
+Necesita Python 3.10 o más nuevo. Para Python 2.7 y las versiones viejas de Python 3, usá [facturear-python-legacy](https://github.com/facturear/facturear-python-legacy).
 
 ```bash
 pip install "git+https://github.com/facturear/facturear-python@v0.1.1"
