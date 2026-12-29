@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "facturear"
+dynamic = ["version"]
+description = "SDK de facture.ar: facturas electrónicas de ARCA (ex AFIP) con CAE desde Python."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "facture.ar" }]
+keywords = ["arca", "afip", "factura-electronica", "facturacion-electronica", "argentina", "cae", "wsfe", "monotributo", "invoice", "e-invoicing", "sdk"]
+classifiers = [
+  "Intended Audience :: Developers",
+  "Natural Language :: Spanish",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.facture.ar/developers"
+Documentation = "https://docs.facture.ar"
+Repository = "https://github.com/facturear/facturear-python"
+Issues = "https://github.com/facturear/facturear-python/issues"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.hatch.version]
+path = "src/facturear/_client.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/facturear"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
